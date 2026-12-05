@@ -47,15 +47,101 @@
     }
 }
 
+/* ===== Hero ===== */
 .hero {
+    position: relative;
     max-width: 1440px;
-    margin: 0 auto;
+    margin: 0 auto 80px;
 }
 
 .hero_img {
-  width: 100%;
-    max-height: 400px;
+    width: 100%;
+    height: 400px;
     object-fit: cover;
     object-position: bottom;
-   
+}
+
+/* Logo sitzt zur Hälfte auf dem Bild */
+.hero_logo {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 6px solid #ffffff;
+    object-fit: cover;
+    transform: translate(-50%, 50%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 480px) {
+    .hero {
+        margin-bottom: 56px;
+    }
+
+    .hero_img {
+        height: 220px;
+    }
+
+    .hero_logo {
+        width: 112px;
+        height: 112px;
+        border-width: 4px;
+    }
+}
+
+/* ===== Restaurant Info (statisch) ===== */
+.restaurant_info {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.restaurant_name {
+    margin: 0;
+    font-size: 40px;
+    font-weight: 700;
+    color: #33302E;
+}
+
+.restaurant_name_accent {
+    color: #D97333;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: #FCEBDD;
+    font-size: 16px;
+}
+
+.rating_star {
+    color: #D97333;
+}
+
+.rating_value {
+    font-weight: 700;
+}
+
+.rating_count {
+    color: #6b6461;
+}
+
+@media (max-width: 480px) {
+    .restaurant_info {
+        padding: 0 16px;
+    }
+
+    .restaurant_name {
+        font-size: 32px;
+    }
 }
