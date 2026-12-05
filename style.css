@@ -105,7 +105,8 @@
 
 .restaurant_name {
     margin: 0;
-    font-size: 40px;
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 48px;
     font-weight: 700;
     color: #33302E;
 }
@@ -114,25 +115,39 @@
     color: #D97333;
 }
 
+.restaurant_description {
+    margin: 0;
+    font-family: 'Palanquin', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
 .rating {
     display: flex;
     align-items: center;
     gap: 4px;
     padding: 4px 12px;
-    border-radius: 999px;
-    background-color: #FCEBDD;
-    font-size: 16px;
+    border-radius: 5px;
+    background-color: rgb(250,202,172);
+    height: 34px;
 }
 
 .rating_star {
-    color: #D97333;
+    height:23px ;
+    width: 24px;
+    color: black;
 }
 
 .rating_value {
-    font-weight: 700;
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
 }
 
 .rating_count {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
     color: #6b6461;
 }
 
@@ -144,4 +159,12 @@
     .restaurant_name {
         font-size: 32px;
     }
+}
+
+.restaurant_info_inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
 }
