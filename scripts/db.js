@@ -62,5 +62,37 @@ let myDishes = [
         "image": "./assets/img/pizza_4_formaggi.jpg",
         "category": "pizza",
         "amount": 0
+    },
+    {
+        "name": "Warm beef arugula salad",
+        "price": 16.90,
+        "description": "Beef, Arugula, Field salad, Greek feta, Cherry tomatoes, Sun-dried Tomatoes, Balsamic-vinegar dressing",
+        "image": "./assets/img/Warm_beef_arugula_salad1.jpg",
+        "category": "salad",
+        "amount": 0
+    },
+    {
+        "name": "Mini green Salad",
+        "price": 7.90,
+        "description": "Green salad, Cucumber, Carrots, Parsley, Radishes",
+        "image": "./assets/img/mini_green_salad.jpg",
+        "category": "salad",
+        "amount": 0
+    },
+    {
+        "name": "Green Salad with sea food",
+        "price": 16.90,
+        "description": "Mixed greens, Cherry tomatoes, Red onion, Mussels, Squid rings, Shrimp, Dijon mustard-lemon dressing with dill",
+        "image": "./assets/img/green_salad_with_sea_food.jpg",
+        "category": "salad",
+        "amount": 0
+    },
+    {
+        "name": "Vegan green salad with tofu",
+        "price": 14.90,
+        "description": "Green salad, Cherry tomatoes, Cucumber, Baby spinach, Edamame, Radishes, Bittercress, Tofu, Peanuts",
+        "image": "./assets/img/vegan_green_salad_with_tofu.jpg",
+        "category": "salad",
+        "amount": 0
     }
 ];

@@ -9,16 +9,21 @@ function init() {
 
 // Was? Alle Gerichte aus myDishes | Wann? onload | Anzeige? im #menu und #menu_pizza
 function renderMenu() {
-    let menuRef = document.getElementById('menu');
+    let menuRef = document.getElementById('menu_burger');
     let menuPizzaRef = document.getElementById('menu_pizza');
+    let menuSaladRef = document.getElementById('menu_salad');
     menuRef.innerHTML = '';
     menuPizzaRef.innerHTML = '';
+    menuSaladRef.innerHTML = '';
     for (let i = 0; i < myDishes.length; i++) {
         if (myDishes[i].category === 'burger') {
             menuRef.innerHTML += getDishTemplate(i);
         }
         if (myDishes[i].category === 'pizza') {
             menuPizzaRef.innerHTML += getDishTemplate(i);
+        }
+       if (myDishes[i].category === 'salad') {
+            menuSaladRef.innerHTML += getDishTemplate(i);
         }
     }
 }
