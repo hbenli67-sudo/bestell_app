@@ -25,3 +25,75 @@
     font-weight: 700;
     font-style: normal;
 }
+
+
+/* ===== Schrift-Stile ===== */
+body {
+    font-family: 'Palanquin', Arial, Helvetica, sans-serif;
+}
+
+.btn_add {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.restaurant_name {
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.restaurant_description {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.rating_value {
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.rating_count {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.burger_and_sandwiches h2 {
+    font-family: 'Palanquin', sans-serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 0;
+}
+
+.dish h3 {
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dish .price {
+    font-family: 'Palanquin Dark', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.dish p {
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .burger_and_sandwiches h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .restaurant_name {
+        font-size: 32px;
+    }
+}

@@ -1,0 +1,14 @@
+/* ===== Buttons ===== */
+.btn_add {
+    padding: 8px 20px;
+    border: 1px solid #D97333;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #33302E;
+    cursor: pointer;
+}
+
+.btn_add:hover {
+    background-color: #D97333;
+    color: #ffffff;
+}

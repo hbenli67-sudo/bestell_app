@@ -105,9 +105,6 @@
 
 .restaurant_name {
     margin: 0;
-    font-family: 'Palanquin Dark', sans-serif;
-    font-size: 48px;
-    font-weight: 700;
     color: #33302E;
 }
 
@@ -117,9 +114,6 @@
 
 .restaurant_description {
     margin: 0;
-    font-family: 'Palanquin', sans-serif;
-    font-size: 24px;
-    font-weight: 700;
 }
 
 .rating {
@@ -138,26 +132,13 @@
     color: black;
 }
 
-.rating_value {
-    font-family: 'Palanquin Dark', sans-serif;
-    font-size: 20px;
-    font-weight: 400;
-}
-
 .rating_count {
-    font-family: 'Palanquin', sans-serif;
-    font-size: 18px;
-    font-weight: 400;
     color: #6b6461;
 }
 
 @media (max-width: 480px) {
     .restaurant_info {
         padding: 0 16px;
-    }
-
-    .restaurant_name {
-        font-size: 32px;
     }
 }
 
@@ -167,4 +148,133 @@
     align-items: center;
     gap: 8px;
     margin: 0;
+}
+
+/* ===== Content Layout ===== */
+.content_wrapper {
+    display: flex;
+    gap: 32px;
+    max-width: 1440px;
+    margin: 48px auto 0;
+    padding: 0 32px;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== Kategorie: Burger & Sandwiches ===== */
+.burger_and_sandwiches {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 72px;
+    margin-bottom: 24px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background-color: #D97333;
+}
+
+.burger_and_sandwiches img {
+    width: 88px;
+    height: 91px;
+    margin-left: 30px;
+    position: relative;
+    top: -16px;
+    object-fit: contain;
+}
+
+.burger_and_sandwiches h2 {
+    margin: 0;
+    color: #ffffff;
+}
+
+/* ===== Gericht-Karte (.dish aus getDishTemplate) ===== */
+.dish {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border-radius: 16px;
+    background-color: #FCEBDD;
+}
+
+.dish img {
+    width: 180px;
+    height: 140px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    object-fit: cover;
+   gap: 30px;
+}
+
+.dish > div {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "name price"
+        "description description"
+        ". button";
+    gap: 8px 16px;
+}
+
+.dish h3 {
+    grid-area: name;
+    margin: 0;
+}
+
+.dish .price {
+    grid-area: price;
+    color: #D97333;
+}
+
+.dish p {
+    grid-area: description;
+    margin: 0;
+    color: #6b6461;
+}
+
+.dish .btn_add {
+    grid-area: button;
+    align-self: end;
+}
+
+/* ===== Responsive: Content & Karten ===== */
+@media (max-width: 600px) {
+    .content_wrapper {
+        padding: 0 16px;
+    }
+
+    .burger_and_sandwiches {
+        height: 56px;
+        padding: 0 16px;
+    }
+
+    .burger_and_sandwiches img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .dish {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .dish img {
+        width: 100%;
+        height: 180px;
+    }
+
+    .dish > div {
+        grid-template-areas:
+            "name name"
+            "description description"
+            "price button";
+    }
+
+    .dish .price {
+        align-self: center;
+    }
 }
