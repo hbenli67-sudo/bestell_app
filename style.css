@@ -164,8 +164,10 @@
     min-width: 0;
 }
 
-/* ===== Kategorie: Burger & Sandwiches ===== */
-.burger_and_sandwiches {
+/* ===== Kategorien: Burger & Sandwiches, Pizza, Salad ===== */
+.burger_and_sandwiches,
+.pizza,
+.salad {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -176,7 +178,9 @@
     background-color: #D97333;
 }
 
-.burger_and_sandwiches img {
+.burger_and_sandwiches img,
+.pizza img,
+.salad img {
     width: 88px;
     height: 91px;
     margin-left: 30px;
@@ -185,9 +189,17 @@
     object-fit: contain;
 }
 
-.burger_and_sandwiches h2 {
+.burger_and_sandwiches h2,
+.pizza h2,
+.salad h2 {
     margin: 0;
     color: #ffffff;
+}
+
+/* Abstand zu den Gerichten darüber */
+.pizza,
+.salad {
+    margin-top: 48px;
 }
 
 /* ===== Gericht-Karte (.dish aus getDishTemplate) ===== */
@@ -247,12 +259,16 @@
         padding: 0 16px;
     }
 
-    .burger_and_sandwiches {
+    .burger_and_sandwiches,
+    .pizza,
+    .salad {
         height: 56px;
         padding: 0 16px;
     }
 
-    .burger_and_sandwiches img {
+    .burger_and_sandwiches img,
+    .pizza img,
+    .salad img {
         width: 36px;
         height: 36px;
     }
@@ -277,4 +293,30 @@
     .dish .price {
         align-self: center;
     }
+}
+
+.footer {
+display: flex;
+justify-content:space-evenly;
+align-items: center;
+background-color: #D97333;
+max-width: 1440px;
+height: 128px;
+margin: 0px;
+}
+
+.footer, footer a {
+color: white;
+text-decoration: none;
+}
+
+footer a:hover {
+text-decoration: underline;
+
+}
+
+.copyright_icon {
+font-size: 24px;
+
+
 }
