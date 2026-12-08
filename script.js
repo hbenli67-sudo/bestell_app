@@ -33,3 +33,7 @@ function renderMenu() {
 function formatPrice(price) {
     return price.toFixed(2).replace('.', ',') + ' €';
 }
+
+function toggleBasket() {
+  document.querySelector('.basket').classList.toggle('open');
+}
