@@ -44,7 +44,7 @@
         transform: translateX(-50%);
         z-index: 20;
         padding: 12px 32px;
-        border: none;
+        border: solid;
         border-radius: 999px;
         background-color: #D97333;
         color: #ffffff;
