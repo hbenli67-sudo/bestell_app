@@ -1,18 +1,14 @@
-/* ===== Sticky Basket (Desktop) ===== */
-/* "Schiene": geht über die ganze Höhe von .content_wrapper */
 .basket_wrapper {
-    
     width: 300px;
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
 }
 
-/* "Waggon": klebt beim Scrollen oben */
 .basket {
     position: sticky;
     top: 0;
-    height: 700px;
+    max-height: 100vh;
     overflow-y: auto;
     padding: 24px;
     border-radius: 16px;
@@ -20,14 +16,70 @@
     color: #ffffff;
 }
 
-/* Auf Desktop unsichtbar */
+.basket_items {
+    max-height: 336px;
+    overflow-y: auto;
+}
+
+.basket_item {
+    min-height: 100px;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: #fcebdd;
+    color: #33302E;
+}
+
+.basket_item p {
+    margin: 0;
+}
+
+.basket_item_row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.basket_item_row .btn {
+    width: 119px;
+    height: 24px;
+}
+
+.basket_item_row .price {
+    margin-left: auto;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.basket_sum p {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0;
+}
+
+.total {
+    padding-top: 8px;
+    border-top: 1px solid #ffffff;
+    font-weight: 700;
+}
+
+.basket_sum .btn {
+    margin-top: 16px;
+    white-space: nowrap;
+}
+
+.basket_empty {
+    padding: 48px 0;
+    text-align: center;
+}
+
 .basket_responsive,
 .basket_toggle {
     display: none;
 }
 
 
-/* ===== Mobile: Overlay ===== */
 @media (max-width: 1000px) {
     .basket_wrapper {
         display: none;
@@ -64,8 +116,51 @@
         color: #ffffff;
     }
 
-    /* muss NACH .basket_responsive stehen */
     .basket_responsive_closed {
         display: none;
     }
+}
+
+.order_confirmation {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    background-color: rgba(0, 0, 0, 0.5);
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.order_confirmation div {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    padding: 32px 24px;
+    border-radius: 16px;
+    background-color: #33302E;
+    color: #ffffff;
+    text-align: center;
+}
+
+.order_confirmation img {
+    width: 120px;
+    margin: 0 auto;
+}
+
+.order_confirmation button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    border: none;
+    background: none;
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.order_confirmation_closed {
+    opacity: 0;
+    visibility: hidden;
 }

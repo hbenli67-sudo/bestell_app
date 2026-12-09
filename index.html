@@ -7,14 +7,12 @@
     <title>Bestell App</title>
     <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
 
-    <!-- Styles -->
     <link rel="stylesheet" href="./styles/fonts.css">
     <link rel="stylesheet" href="./styles/standard.css">
     <link rel="stylesheet" href="./styles/assets.css">
     <link rel="stylesheet" href="./styles/basket.css">
     <link rel="stylesheet" href="./style.css">
 
-    <!-- Scripts -->
     <script src="./scripts/db.js"></script>
     <script src="./scripts/template.js"></script>
     <script src="./script.js"></script>
@@ -52,9 +50,9 @@
             </div>
 
         </div>
-        <h2 class="restaurant_description">
+        <p class="restaurant_description">
             The best of Burgers, Pizza, and Greens, all in one great place.
-        </h2>
+        </p>
     </section>
 
     <div class="content_wrapper">
@@ -85,6 +83,8 @@
 
     <div id="basket_responsive" class="basket_responsive basket_responsive_closed"></div>
     <button class="basket_toggle" onclick="toggleBasket()">Basket</button>
+
+    <div id="order_confirmation" class="order_confirmation order_confirmation_closed"></div>
 
     <footer class="footer">
         <span class="copyright_icon">©</span>

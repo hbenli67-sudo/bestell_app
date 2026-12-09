@@ -1,4 +1,3 @@
-// Was? Ein Gericht (index i) | Wann? beim renderMenu() | Anzeige? im Container seiner Kategorie
 function getDishTemplate(i) {
     let dish = myDishes[i];
     return `
@@ -15,7 +14,6 @@ function getDishTemplate(i) {
 }
 
 
-// Was? Ein Gericht im Warenkorb (index i) | Wann? beim getBasketHtml(), wenn amount > 0 | Anzeige? #basket und #basket_responsive
 function getBasketItemTemplate(i) {
     let dish = myDishes[i];
     return `
@@ -33,7 +31,6 @@ function getBasketItemTemplate(i) {
 }
 
 
-// Was? Zwischensumme, Lieferkosten, Gesamt | Wann? beim getBasketHtml(), wenn Warenkorb nicht leer | Anzeige? unten im Warenkorb
 function getBasketSumTemplate(subtotal) {
     let total = subtotal + DELIVERY_COSTS;
     return `
@@ -41,17 +38,28 @@ function getBasketSumTemplate(subtotal) {
             <p><span>Subtotal</span><span>${formatPrice(subtotal)}</span></p>
             <p><span>Delivery fee</span><span>${formatPrice(DELIVERY_COSTS)}</span></p>
             <p class="total"><span>Total</span><span>${formatPrice(total)}</span></p>
-            <button class="btn">Buy now (${formatPrice(total)})</button>
+            <button class="btn" onclick="placeOrder()">Buy now (${formatPrice(total)})</button>
         </div>
     `;
 }
 
 
-// Was? Infotext für leeren Warenkorb | Wann? beim getBasketHtml(), wenn nichts drin | Anzeige? im Warenkorb
 function getEmptyBasketTemplate() {
     return `
         <div class="basket_empty">
             <p>Nothing here yet. Go ahead and choose something delicious!</p>
+        </div>
+    `;
+}
+
+
+function getOrderConfirmationTemplate() {
+    return `
+        <div>
+            <button onclick="closeOrderConfirmation()">×</button>
+            <img src="./assets/icons/order_confirmed.png" alt="Delivery truck">
+            <h2>Order confirmed!</h2>
+            <p>Your food is on the way!</p>
         </div>
     `;
 }
