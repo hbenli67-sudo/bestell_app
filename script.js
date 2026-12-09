@@ -1,4 +1,5 @@
 const DELIVERY_COSTS = 5;
+let basketOrder = [];
 
 
 function init() {
@@ -8,12 +9,15 @@ function init() {
 
 
 function renderMenu() {
-    document.getElementById('menu_burger').innerHTML = '';
-    document.getElementById('menu_pizza').innerHTML = '';
-    document.getElementById('menu_salad').innerHTML = '';
-    for (let i = 0; i < myDishes.length; i++) {
-        let menuRef = document.getElementById('menu_' + myDishes[i].category);
-        menuRef.innerHTML += getDishTemplate(i);
+    let menuRef = document.getElementById('menu');
+    menuRef.innerHTML = '';
+    for (let c = 0; c < myCategories.length; c++) {
+        menuRef.innerHTML += getCategoryTemplate(c);
+        for (let i = 0; i < myDishes.length; i++) {
+            if (myDishes[i].category === myCategories[c].category) {
+                menuRef.innerHTML += getDishTemplate(i);
+            }
+        }
     }
 }
 
@@ -24,6 +28,9 @@ function formatPrice(price) {
 
 
 function addToBasket(i) {
+    if (myDishes[i].amount === 0) {
+        basketOrder.push(i);
+    }
     myDishes[i].amount++;
     renderBasket();
 }
@@ -33,29 +40,41 @@ function decreaseAmount(i) {
     if (myDishes[i].amount > 0) {
         myDishes[i].amount--;
     }
+    if (myDishes[i].amount === 0) {
+        removeFromBasketOrder(i);
+    }
     renderBasket();
 }
 
 
 function removeFromBasket(i) {
     myDishes[i].amount = 0;
+    removeFromBasketOrder(i);
     renderBasket();
+}
+
+
+function removeFromBasketOrder(i) {
+    let position = basketOrder.indexOf(i);
+    if (position !== -1) {
+        basketOrder.splice(position, 1);
+    }
 }
 
 
 function getBasketHtml() {
     let html = '<h2>Your Basket</h2><div class="basket_items">';
     let subtotal = 0;
-    for (let i = 0; i < myDishes.length; i++) {
-        if (myDishes[i].amount > 0) {
-            html += getBasketItemTemplate(i);
-            subtotal += myDishes[i].price * myDishes[i].amount;
-        }
+    for (let j = 0; j < basketOrder.length; j++) {
+        let i = basketOrder[j];
+        html += getBasketItemTemplate(i);
+        subtotal += myDishes[i].price * myDishes[i].amount;
     }
     if (subtotal === 0) {
         return html + getEmptyBasketTemplate() + '</div>';
     }
-    return html + '</div>' + getBasketSumTemplate(subtotal);
+    let total = subtotal + DELIVERY_COSTS;
+    return html + '</div>' + getBasketSumTemplate(subtotal, total);
 }
 
 
@@ -65,6 +84,29 @@ function renderBasket() {
     let html = getBasketHtml();
     basketRef.innerHTML = html;
     basketResponsiveRef.innerHTML = html;
+    renderBasketBadge();
+}
+
+
+function getBasketCount() {
+    let count = 0;
+    for (let j = 0; j < basketOrder.length; j++) {
+        count += myDishes[basketOrder[j]].amount;
+    }
+    return count;
+}
+
+
+function renderBasketBadge() {
+    let badgeRef = document.getElementById('basket_badge');
+    let count = getBasketCount();
+    if (count > 0) {
+        badgeRef.innerHTML = count;
+        badgeRef.classList.remove('basket_badge_hidden');
+    } else {
+        badgeRef.innerHTML = '';
+        badgeRef.classList.add('basket_badge_hidden');
+    }
 }
 
 
@@ -73,10 +115,16 @@ function toggleBasket() {
 }
 
 
+function closeBasket() {
+    document.getElementById('basket_responsive').classList.add('basket_responsive_closed');
+}
+
+
 function placeOrder() {
     for (let i = 0; i < myDishes.length; i++) {
         myDishes[i].amount = 0;
     }
+    basketOrder = [];
     renderBasket();
     showOrderConfirmation();
 }

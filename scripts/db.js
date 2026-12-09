@@ -1,3 +1,25 @@
+let myCategories = [
+    {
+        "name": "Burger & Sandwiches",
+        "icon": "./assets/icons/menu_brger_icon.png",
+        "category": "burger",
+        "className": "burger_and_sandwiches"
+    },
+    {
+        "name": "Pizza (30cm)",
+        "icon": "./assets/icons/pizza_icon.png",
+        "category": "pizza",
+        "className": "pizza"
+    },
+    {
+        "name": "Salad",
+        "icon": "./assets/icons/salad_icon.png",
+        "category": "salad",
+        "className": "salad"
+    }
+];
+
+
 let myDishes = [
     {
         "name": "Veggie mushroom black burger",

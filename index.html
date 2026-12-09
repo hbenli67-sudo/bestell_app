@@ -56,25 +56,7 @@
     </section>
 
     <div class="content_wrapper">
-        <main class="content">
-            <div class="burger_and_sandwiches">
-                <img src="./assets/icons/menu_brger_icon.png" alt="">
-                <h2>Burger & Sandwiches</h2>
-            </div>
-            <div id="menu_burger"></div>
-
-            <div class="pizza">
-                <img src="./assets/icons/pizza_icon.png" alt="">
-                <h2>Pizza (30cm)</h2>
-            </div>
-            <div id="menu_pizza"></div>
-
-            <div class="salad">
-                <img src="./assets/icons/salad_icon.png" alt="">
-                <h2>Salad</h2>
-            </div>
-            <div id="menu_salad"></div>
-        </main>
+        <main id="menu" class="content"></main>
 
         <aside class="basket_wrapper">
             <div id="basket" class="basket"></div>
@@ -82,11 +64,19 @@
     </div>
 
     <div id="basket_responsive" class="basket_responsive basket_responsive_closed"></div>
-    <button class="basket_toggle" onclick="toggleBasket()">Basket</button>
+    <nav class="bottom_nav">
+        <a href="#" onclick="closeBasket()"><img src="./assets/icons/responsive_home_icon.png" alt="Home"></a>
+        <a href="#footer" onclick="closeBasket()"><img src="./assets/icons/responsive_kotnak_icon.png" alt="Profile"></a>
+        <a href="#menu" onclick="closeBasket()"><img src="./assets/icons/responsive_menu_icon.png" alt="Menu"></a>
+        <button class="basket_toggle" onclick="toggleBasket()">
+            <img src="./assets/icons/responsive_basket_icon.png" alt="Basket">
+            <span id="basket_badge" class="basket_badge basket_badge_hidden"></span>
+        </button>
+    </nav>
 
     <div id="order_confirmation" class="order_confirmation order_confirmation_closed"></div>
 
-    <footer class="footer">
+    <footer id="footer" class="footer">
         <span class="copyright_icon">©</span>
         <span class="copyright">2025 BurgerHouse</span>
         <a href="./index.html">Imprint</a>

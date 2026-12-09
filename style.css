@@ -314,3 +314,28 @@ footer a,
     font-size: 24px;
     margin-right: 4px;
 }
+
+@media (max-width: 600px) {
+    .footer {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 24px 16px;
+        row-gap: 12px;
+    }
+
+    footer a {
+        order: 1;
+        width: 100%;
+        margin-right: 0;
+        text-align: center;
+    }
+
+    .copyright_icon,
+    .copyright {
+        order: 2;
+    }
+
+    .copyright {
+        margin-right: 0;
+    }
+}

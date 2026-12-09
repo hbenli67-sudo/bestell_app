@@ -1,3 +1,14 @@
+function getCategoryTemplate(c) {
+    let category = myCategories[c];
+    return `
+        <div class="${category.className}">
+            <img src="${category.icon}" alt="">
+            <h2>${category.name}</h2>
+        </div>
+    `;
+}
+
+
 function getDishTemplate(i) {
     let dish = myDishes[i];
     return `
@@ -24,15 +35,14 @@ function getBasketItemTemplate(i) {
                 <span>${dish.amount}</span>
                 <button class="btn" onclick="addToBasket(${i})">+</button>
                 <span class="price">${formatPrice(dish.price * dish.amount)}</span>
-                <button class="btn" onclick="removeFromBasket(${i})">🗑</button>
+                <button class="btn btn_delete" onclick="removeFromBasket(${i})" aria-label="Remove ${dish.name}"></button>
             </div>
         </div>
     `;
 }
 
 
-function getBasketSumTemplate(subtotal) {
-    let total = subtotal + DELIVERY_COSTS;
+function getBasketSumTemplate(subtotal, total) {
     return `
         <div class="basket_sum">
             <p><span>Subtotal</span><span>${formatPrice(subtotal)}</span></p>
@@ -48,6 +58,7 @@ function getEmptyBasketTemplate() {
     return `
         <div class="basket_empty">
             <p>Nothing here yet. Go ahead and choose something delicious!</p>
+            <img src="./assets/icons/cart_icon.png" alt="Empty basket">
         </div>
     `;
 }
