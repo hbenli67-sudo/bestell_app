@@ -1,23 +1,21 @@
 function getCategoryTemplate(c) {
-    let category = myCategories[c];
     return `
-        <div class="${category.className}">
-            <img src="${category.icon}" alt="">
-            <h2>${category.name}</h2>
+        <div class="${myCategories[c].className}">
+            <img src="${myCategories[c].icon}" alt="">
+            <h2>${myCategories[c].name}</h2>
         </div>
     `;
 }
 
 
 function getDishTemplate(i) {
-    let dish = myDishes[i];
     return `
         <div class="dish">
-            <img src="${dish.image}" alt="${dish.name}">
+            <img src="${myDishes[i].image}" alt="${myDishes[i].name}">
             <div>
-                <h3>${dish.name}</h3>
-                <span class="price">${formatPrice(dish.price)}</span>
-                <p>${dish.description}</p>
+                <h3>${myDishes[i].name}</h3>
+                <span class="price">${formatPrice(myDishes[i].price)}</span>
+                <p>${myDishes[i].description}</p>
                 <button class="btn_add" onclick="addToBasket(${i})">Add to basket</button>
             </div>
         </div>
@@ -25,17 +23,27 @@ function getDishTemplate(i) {
 }
 
 
-function getBasketItemTemplate(i) {
-    let dish = myDishes[i];
+function getBasketTemplate(itemsHtml, sumHtml) {
+    return `
+        <h2>Your Basket</h2>
+        <div class="basket_items">
+            ${itemsHtml}
+        </div>
+        ${sumHtml}
+    `;
+}
+
+
+function getBasketItemTemplate(i, linePrice) {
     return `
         <div class="basket_item">
-            <p>${dish.amount} x ${dish.name}</p>
+            <p>${myDishes[i].amount} x ${myDishes[i].name}</p>
             <div class="basket_item_row">
                 <button class="btn" onclick="decreaseAmount(${i})">−</button>
-                <span>${dish.amount}</span>
+                <span>${myDishes[i].amount}</span>
                 <button class="btn" onclick="addToBasket(${i})">+</button>
-                <span class="price">${formatPrice(dish.price * dish.amount)}</span>
-                <button class="btn btn_delete" onclick="removeFromBasket(${i})" aria-label="Remove ${dish.name}"></button>
+                <span class="price">${formatPrice(linePrice)}</span>
+                <button class="btn btn_delete" onclick="removeFromBasket(${i})" aria-label="Remove ${myDishes[i].name}"></button>
             </div>
         </div>
     `;

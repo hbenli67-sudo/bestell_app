@@ -63,18 +63,19 @@ function removeFromBasketOrder(i) {
 
 
 function getBasketHtml() {
-    let html = '<h2>Your Basket</h2><div class="basket_items">';
+    let html = '';
     let subtotal = 0;
     for (let j = 0; j < basketOrder.length; j++) {
         let i = basketOrder[j];
-        html += getBasketItemTemplate(i);
-        subtotal += myDishes[i].price * myDishes[i].amount;
+        let linePrice = myDishes[i].price * myDishes[i].amount;
+        html += getBasketItemTemplate(i, linePrice);
+        subtotal += linePrice;
     }
     if (subtotal === 0) {
-        return html + getEmptyBasketTemplate() + '</div>';
+        return getBasketTemplate(getEmptyBasketTemplate(), '');
     }
     let total = subtotal + DELIVERY_COSTS;
-    return html + '</div>' + getBasketSumTemplate(subtotal, total);
+    return getBasketTemplate(html, getBasketSumTemplate(subtotal, total));
 }
 
 
@@ -110,13 +111,8 @@ function renderBasketBadge() {
 }
 
 
-function toggleBasket() {
-    document.getElementById('basket_responsive').classList.toggle('basket_responsive_closed');
-}
-
-
-function closeBasket() {
-    document.getElementById('basket_responsive').classList.add('basket_responsive_closed');
+function toggleBasket(forceClose) {
+    document.getElementById('basket_responsive').classList.toggle('basket_responsive_closed', forceClose);
 }
 
 
