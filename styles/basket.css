@@ -108,6 +108,7 @@
 
 .basket_title {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 8px;
 }
@@ -128,7 +129,7 @@
 .basket_title .basket_badge {
     min-width: 24px;
     height: 24px;
-    font-size: 14px;
+    font-size: 18px;
     line-height: 24px;
 }
 
@@ -185,6 +186,10 @@
         position: absolute;
         top: -6px;
         right: -10px;
+        min-width: 22px;
+        height: 22px;
+        font-size: 16px;
+        line-height: 22px;
     }
 
     .basket_responsive {
@@ -200,6 +205,10 @@
 
     .basket_responsive_closed {
         display: none;
+    }
+
+    .no_scroll {
+        overflow: hidden;
     }
 }
 

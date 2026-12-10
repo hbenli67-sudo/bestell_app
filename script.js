@@ -114,7 +114,12 @@ function renderBasketBadge() {
 
 
 function toggleBasket(forceClose) {
-    document.getElementById('basket_responsive').classList.toggle('basket_responsive_closed', forceClose);
+    let isClosed = document.getElementById('basket_responsive').classList.toggle('basket_responsive_closed', forceClose);
+    if (isClosed) {
+        document.documentElement.classList.remove('no_scroll');
+    } else {
+        document.documentElement.classList.add('no_scroll');
+    }
 }
 
 
