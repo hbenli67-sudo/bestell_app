@@ -101,8 +101,18 @@ body {
     }
 }
 
+@media (max-width: 330px) {
+    .restaurant_name {
+        font-size: 30px;
+    }
+
+    .restaurant_description {
+        font-size: 22px;
+    }
+}
+
 .footer, footer a {
-font-family: 'Palanquin', sans-serif;
+    font-family: 'Palanquin', sans-serif;
     font-size: 18px;
     font-weight: 400;
 }

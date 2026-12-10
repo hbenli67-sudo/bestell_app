@@ -25,7 +25,10 @@ function getDishTemplate(i) {
 
 function getBasketTemplate(itemsHtml, sumHtml) {
     return `
-        <h2>Your Basket</h2>
+        <h2 class="basket_title">
+            Your Basket
+            <span class="basket_badge basket_badge_hidden"></span>
+        </h2>
         <div class="basket_items">
             ${itemsHtml}
         </div>

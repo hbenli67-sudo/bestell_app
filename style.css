@@ -117,12 +117,12 @@
     gap: 4px;
     padding: 4px 12px;
     border-radius: 5px;
-    background-color: rgb(250,202,172);
+    background-color: rgb(250, 202, 172);
     height: 34px;
 }
 
 .rating_star {
-    height:23px ;
+    height: 23px;
     width: 24px;
     color: black;
 }
@@ -135,10 +135,16 @@
     .restaurant_info {
         padding: 0 16px;
     }
+
+    .rating {
+        height: 32px;
+        padding: 4px 11px;
+    }
 }
 
 .restaurant_info_inner {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 8px;
@@ -150,7 +156,7 @@
     gap: 32px;
     max-width: 1440px;
     margin: 48px auto 0;
-    padding: 0;
+    padding: 0 32px;
 }
 
 .content {
@@ -166,8 +172,21 @@
     gap: 16px;
     height: 72px;
     margin-bottom: 24px;
-    padding: 0 24px;
-    border-radius: 8px;
+    padding: 0;
+    background-color: #D97333;
+    position: relative;
+}
+
+.burger_and_sandwiches::before,
+.pizza::before,
+.salad::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -100vw;
+    right: -100vw;
+    z-index: -1;
     background-color: #D97333;
 }
 
@@ -176,7 +195,6 @@
 .salad img {
     width: 88px;
     height: 91px;
-    margin-left: 30px;
     position: relative;
     top: -16px;
     object-fit: contain;
@@ -261,6 +279,7 @@
     .salad img {
         width: 36px;
         height: 36px;
+        top: 0;
     }
 
     .dish {
@@ -337,5 +356,13 @@ footer a,
 
     .copyright {
         margin-right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .burger_and_sandwiches,
+    .pizza,
+    .salad {
+        padding: 0;
     }
 }

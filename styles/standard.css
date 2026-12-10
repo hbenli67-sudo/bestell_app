@@ -4,10 +4,13 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
+    scrollbar-color: #D97333 #FCEBDD;
 }
 
 body {
     margin: 0;
+    overflow-x: clip;
     background-color: #ffffff;
     color: #33302E;
 }

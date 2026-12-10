@@ -99,14 +99,16 @@ function getBasketCount() {
 
 
 function renderBasketBadge() {
-    let badgeRef = document.getElementById('basket_badge');
+    let badgeRefs = document.getElementsByClassName('basket_badge');
     let count = getBasketCount();
-    if (count > 0) {
-        badgeRef.innerHTML = count;
-        badgeRef.classList.remove('basket_badge_hidden');
-    } else {
-        badgeRef.innerHTML = '';
-        badgeRef.classList.add('basket_badge_hidden');
+    for (let b = 0; b < badgeRefs.length; b++) {
+        if (count > 0) {
+            badgeRefs[b].innerHTML = count;
+            badgeRefs[b].classList.remove('basket_badge_hidden');
+        } else {
+            badgeRefs[b].innerHTML = '';
+            badgeRefs[b].classList.add('basket_badge_hidden');
+        }
     }
 }
 
@@ -122,6 +124,7 @@ function placeOrder() {
     }
     basketOrder = [];
     renderBasket();
+    toggleBasket(true);
     showOrderConfirmation();
 }
 
